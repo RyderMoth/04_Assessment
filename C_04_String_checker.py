@@ -1,36 +1,28 @@
-# Check that users have entered a valid
-# option based on a list
-def string_checker(question, valid_ans=('yes', 'no')):
+import random
 
-    error = f"Please enter a valid option from the following list: {valid_ans}"
+# Generates a random math problem and returns (question_text, correct_answer)
+def generate_question():
+    operations = ['+', '-', '*', '/']
+    op = random.choice(operations)
 
-    while True:
+    # Keep small number 1-10 for multiplication / division, slightly larger for addition / subtraction
+    if op in ['*', '/']:
+        num1 = random.randint(1, 10)
+        num2 = random.randint(1, 10)
+    else:
+        num1 = random.randint(1, 20)
+        num2 = random.randint(1, 20)
 
-        # Get user response and make sure it's lowercase
-        user_response = input(question).lower()
+    if op == '+':
+        ans = num1 + num2
+    elif op == '-':
+        ans = num1 - num2
+    elif op == '*':
+        ans = num1 * num2
+    elif op == '/':
+        # Round division to 1 decimal place for simplicity
+        ans = round(num1 / num2, 1)
 
-        for item in valid_ans:
-            # check if the user response is a word in the list
-            if item == user_response:
-                return item
-
-            # check if the user response is the same as
-            # the first letter of an item in the list
-            elif user_response == item[0]:
-                return item
-
-        # print error if user does not enter something that is valid
-        print(error)
-        print()
-
-
-# main routine goes here
-
-math_list = ["✖️", "➕", "➖", "➗", "xxx"]
-
-want_instructions = string_checker("Do you want to see the instructions? ")
-
-print("You chose: ", want_instructions)
-
-user_choice = string_checker("Choose: ", math_list)
-print("You chose: ", user_choice)
+    question_text = (f"What is {num1} {op} {num2}?"
+                     f" = ")
+    return question_text, ans

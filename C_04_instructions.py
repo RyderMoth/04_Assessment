@@ -1,25 +1,14 @@
-# checks user enter yes (y) or (no)
-# Check that users have entered a valid
-# option based on a list
+import random
+
+
+# Checks user enters a valid option based on a list
 def string_checker(question, valid_ans=('yes', 'no')):
     error = f"Please enter a valid option from the following list: {valid_ans}"
-
     while True:
-
-        # Get user response and make sure it's lowercase
         user_response = input(question).lower()
-
         for item in valid_ans:
-            # check if the user response is a word in the list
-            if item == user_response:
+            if item == user_response or user_response == item[0]:
                 return item
-
-            # check if the user response is the same as
-            # the first letter of an item in the list
-            elif user_response == item[0]:
-                return item
-
-        # print error if user does not enter something that is valid
         print(error)
         print()
 
@@ -27,37 +16,42 @@ def string_checker(question, valid_ans=('yes', 'no')):
 # Display instructions
 def instructions():
     print('''
-
 *** Instruction ***
-
   To begin, choose the number of rounds (or press <enter> for
   infinite mode).
+  Then play a normal math quiz and answer them correctly.
 
-  Then play a normal math quiz and answer them correctly. Use 
-  calculator if you don't know the answer.
+  Our goal is to make your mind do math quickly without a calculator.
+  This is an example of how you will play, (10 * 1 = 10) (20/2 = 10)
+  (13 + 4 = 17) (18 - 9 = 9)
 
-  Our goal is to make your mind do math quickly, and for your 
-  goal, you need to answer each of them correctly without a 
-  calculator.
+  Press <xxx> to end the game at anytime.
 
-Press <xxx> to end the game at anytime.
-
-Good Luck! 
-
+  Good Luck! 
     ''')
 
 
-# Main routine
+# Check for valid integer or infinite mode
+def int_check(question):
+    while True:
+        error = "Please enter an integer that is 1 or more."
+        to_check = input(question)
+        if to_check == "":
+            return "infinite"
+        try:
+            response = int(to_check)
+            if response < 1:
+                print(error)
+            else:
+                return response
+        except ValueError:
+            print(error)
+
+# Main routine Start here
 print()
 print("✖️➕➖➗ Math Quiz Game ✖️➕➖➗")
 print()
 
-# ask user if they want instructions and display
-# them if requested
 want_instructions = string_checker("Do you want to read the instructions? ")
-
-# checks users enter yes (y) or no (n)
 if want_instructions == "yes":
     instructions()
-
-print("program continues")
