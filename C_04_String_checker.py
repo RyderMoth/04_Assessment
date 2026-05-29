@@ -1,28 +1,32 @@
 import random
 
-# Generates a random math problem and returns (question_text, correct_answer)
+# Generates a random math problem
 def generate_question():
+
     operations = ['+', '-', '*', '/']
     op = random.choice(operations)
 
-    # Keep small number 1-10 for multiplication / division, slightly larger for addition / subtraction
     if op in ['*', '/']:
-        num1 = random.randint(1, 10)
         num2 = random.randint(1, 10)
+
+        if op == '/':
+            ans = random.randint(1, 10)
+            num1 = num2 * ans
+
+        else:
+            num1 = random.randint(1, 10)
+            ans = num1 * num2
+
     else:
         num1 = random.randint(1, 20)
         num2 = random.randint(1, 20)
 
-    if op == '+':
-        ans = num1 + num2
-    elif op == '-':
-        ans = num1 - num2
-    elif op == '*':
-        ans = num1 * num2
-    elif op == '/':
-        # Round division to 1 decimal place for simplicity
-        ans = round(num1 / num2, 1)
+        if op == '+':
+            ans = num1 + num2
 
-    question_text = (f"What is {num1} {op} {num2}?"
-                     f" = ")
+        else:
+            ans = num1 - num2
+
+    question_text = f"What is {num1} {op} {num2}? = "
+
     return question_text, ans

@@ -123,7 +123,22 @@ while mode == "infinite" or rounds_played < num_rounds:
 
     rounds_played += 1
 
-# Game Over Summary
+# Game Over Summary / history
 print("\nGame Over")
 print(f"You played {rounds_played} round(s).")
 print(f"Your final score: {score}/{rounds_played}")
+
+
+
+
+
+
+
+
+
+
+
+
+
+while mode == "infinite" or rounds_played < num_rounds:
+    print(f"\n ♾️ Round {rounds_played + 1} ♾️")
